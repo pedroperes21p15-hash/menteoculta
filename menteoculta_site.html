@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Mente Oculta — Curiosidades, mistérios e jogos sobre o que o mundo esconde. Quiz, fatos incríveis e segredos do universo."/>
+<title>Mente Oculta — Curiosidades que o Mundo Esconde</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #05030f;
+    --surface: #0d0820;
+    --surface2: #130d2a;
+    --purple: #7B2FFF;
+    --cyan: #00CFFF;
+    --gold: #FFD700;
+    --red: #ff3366;
+    --green: #00ff88;
+    --text: #e8e0ff;
+    --muted: #6b5f8a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Text', serif;
+    overflow-x: hidden;
+  }
+
+  /* STARS */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 8% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 22% 38%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 58% 8%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 78% 58%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 43% 78%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 28%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 3% 68%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 68% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 33% 52%, rgba(255,255,255,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 52% 32%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 75%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(5,3,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(123,47,255,0.2);
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-eye { font-size: 26px; filter: drop-shadow(0 0 8px var(--cyan)); }
+  .nav-logo-text { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 900; color: white; letter-spacing: 3px; text-shadow: 0 0 15px var(--purple); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 8px var(--cyan); }
+  .nav-cta { padding: 8px 20px; background: linear-gradient(135deg, var(--purple), #4a00cc); border: none; border-radius: 8px; color: white; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .nav-cta:hover { box-shadow: 0 4px 15px rgba(123,47,255,0.5); transform: translateY(-1px); }
+
+  /* ── AD BANNER TOP ── */
+  .ad-top {
+    margin-top: 64px;
+    background: var(--surface);
+    border-bottom: 1px dashed rgba(123,47,255,0.2);
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    position: relative;
+  }
+  .ad-top strong { color: var(--cyan); font-style: normal; }
+  .ad-top-label { position: absolute; top: 50%; right: 16px; transform: translateY(-50%); font-size: 9px; letter-spacing: 2px; font-family: 'Cinzel', serif; opacity: 0.5; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(123,47,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eye {
+    font-size: 96px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 30px var(--cyan));
+    animation: heroPulse 4s ease infinite;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(40px, 8vw, 80px);
+    font-weight: 900;
+    color: white;
+    letter-spacing: 6px;
+    text-shadow: 0 0 40px var(--purple), 0 0 80px rgba(123,47,255,0.3);
+    margin-bottom: 8px;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(12px, 2vw, 16px);
+    letter-spacing: 6px;
+    color: var(--cyan);
+    text-shadow: 0 0 15px var(--cyan);
+    margin-bottom: 28px;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+  .hero-desc {
+    font-size: clamp(18px, 2.5vw, 22px);
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 44px;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+  .btn-primary { padding: 18px 40px; background: linear-gradient(135deg, var(--purple), #4a00cc); border: none; border-radius: 12px; color: white; font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 3px; cursor: pointer; transition: all 0.3s; box-shadow: 0 4px 30px rgba(123,47,255,0.5); text-decoration: none; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 40px rgba(123,47,255,0.6); }
+  .btn-secondary { padding: 18px 40px; background: transparent; border: 1px solid rgba(0,207,255,0.4); border-radius: 12px; color: var(--cyan); font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 3px; cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .btn-secondary:hover { background: rgba(0,207,255,0.08); border-color: var(--cyan); transform: translateY(-3px); }
+
+  .hero-scroll { margin-top: 60px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--muted); animation: fadeUp 1s ease 1s both; }
+  .hero-scroll span { display: block; margin-top: 8px; animation: bounce 2s ease infinite; }
+
+  /* ── SECTION COMMON ── */
+  section { position: relative; z-index: 1; padding: 80px 24px; }
+  .section-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 4px; color: var(--purple); text-align: center; margin-bottom: 12px; }
+  .section-title { font-family: 'Cinzel', serif; font-size: clamp(26px, 4vw, 40px); font-weight: 900; color: white; text-align: center; text-shadow: 0 0 20px rgba(123,47,255,0.4); margin-bottom: 10px; }
+  .section-desc { font-size: 18px; color: var(--muted); text-align: center; max-width: 520px; margin: 0 auto 48px; line-height: 1.6; }
+  .max-w { max-width: 1100px; margin: 0 auto; }
+
+  /* ── AD MID ── */
+  .ad-mid {
+    background: var(--surface);
+    border: 1px dashed rgba(123,47,255,0.25);
+    border-radius: 12px;
+    padding: 18px 24px;
+    text-align: center;
+    margin: 0 auto 48px;
+    max-width: 700px;
+    position: relative;
+    font-size: 15px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .ad-mid strong { color: var(--gold); font-style: normal; }
+  .ad-mid-label { position: absolute; top: 6px; right: 10px; font-size: 9px; letter-spacing: 2px; font-family: 'Cinzel', serif; opacity: 0.4; }
+
+  /* ── CURIOSIDADES GRID ── */
+  .curiosidades-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .curiosidade-card {
+    background: var(--surface);
+    border: 1px solid rgba(123,47,255,0.2);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .curiosidade-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--purple), transparent); opacity: 0; transition: opacity 0.3s; }
+  .curiosidade-card:hover { border-color: rgba(123,47,255,0.5); transform: translateY(-4px); box-shadow: 0 10px 30px rgba(123,47,255,0.15); }
+  .curiosidade-card:hover::before { opacity: 1; }
+  .card-emoji { font-size: 36px; margin-bottom: 12px; display: block; }
+  .card-category { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 3px; color: var(--purple); margin-bottom: 8px; }
+  .card-title { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; color: white; margin-bottom: 10px; line-height: 1.4; }
+  .card-text { font-size: 16px; color: var(--muted); line-height: 1.6; }
+  .card-read { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--cyan); margin-top: 14px; display: inline-block; }
+
+  /* ── JOGOS SECTION ── */
+  .jogos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .jogo-card {
+    background: var(--surface);
+    border: 1px solid rgba(123,47,255,0.2);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .jogo-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(123,47,255,0.05), transparent); opacity: 0; transition: opacity 0.3s; }
+  .jogo-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(123,47,255,0.2); border-color: rgba(123,47,255,0.5); }
+  .jogo-card:hover::after { opacity: 1; }
+  .jogo-icon { font-size: 52px; margin-bottom: 14px; display: block; filter: drop-shadow(0 0 10px rgba(0,207,255,0.3)); }
+  .jogo-title { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: white; margin-bottom: 8px; }
+  .jogo-desc { font-size: 16px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+  .jogo-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; margin-bottom: 16px; }
+  .badge-green { color: var(--green); border: 1px solid var(--green); }
+  .badge-gold { color: var(--gold); border: 1px solid var(--gold); }
+  .badge-red { color: var(--red); border: 1px solid var(--red); }
+  .badge-cyan { color: var(--cyan); border: 1px solid var(--cyan); }
+  .btn-jogar { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--purple), #4a00cc); border: none; border-radius: 10px; color: white; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px; cursor: pointer; transition: all 0.2s; }
+  .btn-jogar:hover { box-shadow: 0 4px 15px rgba(123,47,255,0.5); }
+
+  /* ── STATS BAR ── */
+  .stats-bar { background: var(--surface); border-top: 1px solid rgba(123,47,255,0.15); border-bottom: 1px solid rgba(123,47,255,0.15); padding: 40px 24px; }
+  .stats-grid { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; max-width: 800px; margin: 0 auto; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Cinzel', serif; font-size: 40px; font-weight: 900; color: var(--cyan); text-shadow: 0 0 15px var(--cyan); line-height: 1; }
+  .stat-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--muted); margin-top: 6px; }
+
+  /* ── CURIOSIDADE DO DIA ── */
+  .destaque {
+    background: var(--surface);
+    border: 1px solid rgba(123,47,255,0.3);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .destaque::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold), var(--cyan), transparent); }
+  .destaque-label { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 4px; color: var(--gold); margin-bottom: 16px; }
+  .destaque-emoji { font-size: 52px; margin-bottom: 16px; display: block; }
+  .destaque-title { font-family: 'Cinzel', serif; font-size: clamp(20px, 3vw, 28px); font-weight: 900; color: white; margin-bottom: 16px; line-height: 1.4; }
+  .destaque-text { font-size: 19px; color: var(--text); line-height: 1.8; margin-bottom: 24px; }
+  .destaque-fonte { font-size: 14px; color: var(--muted); font-style: italic; }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    background: linear-gradient(135deg, rgba(123,47,255,0.15), rgba(0,207,255,0.08));
+    border: 1px solid rgba(123,47,255,0.3);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .newsletter-icon { font-size: 48px; margin-bottom: 16px; }
+  .newsletter-title { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 900; color: white; margin-bottom: 10px; }
+  .newsletter-desc { font-size: 17px; color: var(--muted); margin-bottom: 28px; line-height: 1.6; }
+  .newsletter-form { display: flex; gap: 12px; max-width: 420px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+  .newsletter-input { flex: 1; min-width: 220px; padding: 14px 18px; background: var(--surface); border: 1px solid rgba(123,47,255,0.3); border-radius: 10px; color: white; font-family: 'Crimson Text', serif; font-size: 16px; outline: none; transition: border-color 0.2s; }
+  .newsletter-input:focus { border-color: var(--purple); }
+  .newsletter-input::placeholder { color: var(--muted); }
+  .btn-subscribe { padding: 14px 24px; background: linear-gradient(135deg, var(--purple), #4a00cc); border: none; border-radius: 10px; color: white; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+  .btn-subscribe:hover { box-shadow: 0 4px 15px rgba(123,47,255,0.5); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(123,47,255,0.15);
+    padding: 48px 24px 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; max-width: 1000px; margin: 0 auto 40px; }
+  .footer-logo-eye { font-size: 36px; filter: drop-shadow(0 0 10px var(--cyan)); margin-bottom: 10px; }
+  .footer-logo-text { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 900; color: white; letter-spacing: 4px; margin-bottom: 12px; }
+  .footer-desc { font-size: 15px; color: var(--muted); line-height: 1.7; }
+  .footer-col-title { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 3px; color: var(--purple); margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 15px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+  .footer-bottom { border-top: 1px solid rgba(123,47,255,0.1); padding-top: 24px; text-align: center; font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; color: var(--muted); max-width: 1000px; margin: 0 auto; }
+
+  /* ── MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(5,3,15,0.95); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; animation: fadeIn 0.3s ease; }
+  .modal { background: var(--surface); border: 1px solid rgba(123,47,255,0.3); border-radius: 20px; padding: 36px 32px; max-width: 600px; width: 100%; max-height: 85vh; overflow-y: auto; position: relative; }
+  .modal::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent); }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--muted); font-size: 20px; cursor: pointer; transition: color 0.2s; }
+  .modal-close:hover { color: white; }
+  .modal-emoji { font-size: 48px; margin-bottom: 14px; display: block; }
+  .modal-cat { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: var(--purple); margin-bottom: 10px; }
+  .modal-title { font-family: 'Cinzel', serif; font-size: 22px; font-weight: 700; color: white; margin-bottom: 18px; line-height: 1.4; }
+  .modal-body { font-size: 18px; color: var(--text); line-height: 1.8; }
+  .modal-body p { margin-bottom: 14px; }
+
+  /* ── QUIZ IFRAME AREA ── */
+  #quiz-section { padding: 80px 24px; }
+  .quiz-container { max-width: 700px; margin: 0 auto; }
+
+  /* SEPARADOR */
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(123,47,255,0.3), transparent); margin: 0 auto; max-width: 600px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes heroPulse { 0%,100% { filter: drop-shadow(0 0 30px var(--cyan)); } 50% { filter: drop-shadow(0 0 60px var(--cyan)) drop-shadow(0 0 100px var(--purple)); } }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+  /* RESPONSIVE */
+  @media(max-width: 640px) {
+    .nav-links { display: none; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .stats-grid { gap: 32px; }
+    .destaque { padding: 28px 20px; }
+    .newsletter { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-eye">👁️</span>
+    <span class="nav-logo-text">MENTE OCULTA</span>
+  </a>
+  <div class="nav-links">
+    <a href="#curiosidades">CURIOSIDADES</a>
+    <a href="#jogos">JOGOS</a>
+    <a href="#quiz-section">QUIZ</a>
+    <a href="#sobre">SOBRE</a>
+  </div>
+  <a href="#quiz-section" class="nav-cta">JOGAR AGORA</a>
+</nav>
+
+<!-- AD TOP -->
+<div class="ad-top">
+  🔍 <strong>Mente Oculta no YouTube</strong> — Inscreva-se e receba curiosidades toda semana
+  <span class="ad-top-label">ANÚNCIO</span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eye">👁️</div>
+  <h1 class="hero-title">MENTE OCULTA</h1>
+  <p class="hero-sub">CURIOSIDADES QUE O MUNDO ESCONDE</p>
+  <p class="hero-desc">Países que ninguém conhece. Animais que parecem ficção. Segredos que a ciência ainda não explicou. Tudo aqui.</p>
+  <div class="hero-btns">
+    <a href="#curiosidades" class="btn-primary">EXPLORAR AGORA</a>
+    <a href="#jogos" class="btn-secondary">VER JOGOS</a>
+  </div>
+  <div class="hero-scroll">ROLE PARA BAIXO <span>▼</span></div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">47+</div>
+      <div class="stat-label">CURIOSIDADES</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">JOGOS</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">45</div>
+      <div class="stat-label">PERGUNTAS NO QUIZ</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">MISTÉRIOS</div>
+    </div>
+  </div>
+</div>
+
+<!-- CURIOSIDADE DO DIA -->
+<section>
+  <div class="max-w">
+    <div class="section-label">✦ DESTAQUE DO DIA ✦</div>
+    <div class="destaque">
+      <div class="destaque-label">👁️ CURIOSIDADE DO DIA</div>
+      <span class="destaque-emoji" id="destaqueEmoji">🦐</span>
+      <h2 class="destaque-title" id="destaqueTitulo">O camarão mantis tem o soco mais rápido do reino animal</h2>
+      <p class="destaque-text" id="destaqueTexto">O camarão mantis acelera sua garra a 80 km/h — mais rápido que uma bala de revólver. O impacto gera uma bolha de cavitação que atinge quase 4.000 graus Celsius, próximo à temperatura da superfície do sol. Apesar do tamanho minúsculo, esse crustáceo consegue quebrar o vidro de aquários reforçados com um único golpe. Além disso, enxerga 16 tipos de receptores de cor — humanos têm apenas 3.</p>
+      <p class="destaque-fonte">Fonte: Journal of Experimental Biology, 2004</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CURIOSIDADES -->
+<section id="curiosidades">
+  <div class="max-w">
+    <div class="section-label">✦ EXPLORE ✦</div>
+    <h2 class="section-title">Curiosidades</h2>
+    <p class="section-desc">Fatos que a escola nunca te ensinou — verificados e fascinantes.</p>
+
+    <!-- AD MID -->
+    <div class="ad-mid">
+      <div class="ad-mid-label">ANÚNCIO</div>
+      💡 <strong>Anúncio Google AdSense</strong> — aqui aparecerão anúncios reais após aprovação
+    </div>
+
+    <div class="curiosidades-grid" id="curiosidadesGrid"></div>
+
+    <div style="text-align:center; margin-top:36px">
+      <button class="btn-secondary" onclick="carregarMais()" style="cursor:pointer">VER MAIS CURIOSIDADES →</button>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- JOGOS -->
+<section id="jogos">
+  <div class="max-w">
+    <div class="section-label">✦ ENTRETENIMENTO ✦</div>
+    <h2 class="section-title">Jogos</h2>
+    <p class="section-desc">Teste seus conhecimentos e desafie seus amigos.</p>
+
+    <div class="jogos-grid">
+      <div class="jogo-card">
+        <span class="jogo-icon">🧠</span>
+        <div class="jogo-title">Quiz Mente Oculta</div>
+        <div class="jogo-desc">3 níveis de dificuldade. Perguntas que mudam a cada rodada. Você aguenta até o nível Mestre?</div>
+        <div class="jogo-badge badge-green">3 NÍVEIS</div>
+        <button class="btn-jogar" onclick="document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'})">JOGAR AGORA →</button>
+      </div>
+
+      <div class="jogo-card">
+        <span class="jogo-icon">🌍</span>
+        <div class="jogo-title">Adivinhe o País</div>
+        <div class="jogo-desc">Você consegue adivinhar o país pela bandeira? 195 países, 60 segundos. Compartilhe seu recorde!</div>
+        <div class="jogo-badge badge-gold">EM BREVE</div>
+        <button class="btn-jogar" style="opacity:0.5;cursor:default">EM BREVE →</button>
+      </div>
+
+      <div class="jogo-card">
+        <span class="jogo-icon">🔍</span>
+        <div class="jogo-title">Adivinhe a Imagem</div>
+        <div class="jogo-desc">Imagem desfocada que vai revelando aos poucos. Quanto antes adivinhar, mais pontos você ganha!</div>
+        <div class="jogo-badge badge-cyan">EM BREVE</div>
+        <button class="btn-jogar" style="opacity:0.5;cursor:default">EM BREVE →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUIZ EMBED -->
+<section id="quiz-section">
+  <div class="max-w">
+    <div class="section-label">✦ JOGUE AGORA ✦</div>
+    <h2 class="section-title">Quiz Mente Oculta</h2>
+    <p class="section-desc">Perguntas sobre curiosidades, mistérios e segredos do mundo. Você sabe mais do que acha?</p>
+
+    <!-- AD MID 2 -->
+    <div class="ad-mid">
+      <div class="ad-mid-label">ANÚNCIO</div>
+      🎯 <strong>Anúncio Google AdSense</strong> — espaço publicitário disponível
+    </div>
+
+    <div class="quiz-container" id="quizApp"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NEWSLETTER -->
+<section id="sobre">
+  <div class="max-w">
+    <div class="section-label">✦ FIQUE POR DENTRO ✦</div>
+    <div class="newsletter">
+      <div class="newsletter-icon">👁️</div>
+      <h2 class="newsletter-title">Curiosidades toda semana</h2>
+      <p class="newsletter-desc">Receba os melhores segredos do mundo diretamente no seu e-mail. Sem spam, só mistérios.</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="seu@email.com" id="emailInput"/>
+        <button class="btn-subscribe" onclick="subscribe()">QUERO SABER →</button>
+      </div>
+      <p id="subscribeMsg" style="margin-top:14px;font-size:14px;color:var(--green);display:none">✓ Inscrição realizada! Bem-vindo à Mente Oculta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-eye">👁️</div>
+      <div class="footer-logo-text">MENTE OCULTA</div>
+      <p class="footer-desc">Curiosidades, mistérios e segredos que o mundo esconde. Conteúdo verificado toda semana.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">EXPLORAR</div>
+      <ul class="footer-links">
+        <li><a href="#curiosidades">Curiosidades</a></li>
+        <li><a href="#jogos">Jogos</a></li>
+        <li><a href="#quiz-section">Quiz</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">REDES SOCIAIS</div>
+      <ul class="footer-links">
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Kwai</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 MENTE OCULTA — TODOS OS DIREITOS RESERVADOS
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <span class="modal-emoji" id="modalEmoji"></span>
+    <div class="modal-cat" id="modalCat"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── CURIOSIDADES DATA ──
+const curiosidades = [
+  { emoji:"🌍", cat:"PAÍSES", title:"O país com mais pirâmides não é o Egito", text:"<p>O Sudão tem mais de 200 pirâmides — quase o dobro do Egito. São as pirâmides núbias do antigo Reino de Kush, muito menos conhecidas mas igualmente impressionantes. Algumas têm mais de 2.000 anos e estão em perfeito estado de conservação.</p><p>Diferente das egípcias, as núbias são mais estreitas e pontiagudas. O país tem mais sítios arqueológicos não escavados que qualquer outro no mundo.</p>" },
+  { emoji:"🦐", cat:"ANIMAIS", title:"O camarão mantis soca mais rápido que uma bala", text:"<p>O soco do camarão mantis acelera a 80 km/h — mais rápido que uma bala de revólver. O impacto gera uma bolha de cavitação a quase 4.000°C.</p><p>Além do soco devastador, ele enxerga 16 tipos de receptores de cor. Humanos têm apenas 3. Nós literalmente não conseguimos imaginar como o mundo parece para ele.</p>" },
+  { emoji:"🧠", cat:"CIÊNCIA", title:"Seu cérebro decide antes de você saber", text:"<p>Experimentos de neurociência mostraram que o cérebro inicia atividade relacionada a uma decisão até 10 segundos antes de você estar consciente dela.</p><p>Isso levanta questões profundas sobre o livre-arbítrio. O que você chama de 'decisão' pode ser apenas a consciência percebendo algo que o cérebro já determinou.</p>" },
+  { emoji:"🏝️", cat:"PAÍSES", title:"Tuvalu pode desaparecer do mapa em décadas", text:"<p>O ponto mais alto de Tuvalu — uma nação no Pacífico — tem apenas 4 metros acima do nível do mar. Com o aquecimento global, o país pode ser completamente submerso ainda neste século.</p><p>O governo já negociou com Austrália e Nova Zelândia para realocar toda a população. Imagine ter que abandonar seu país porque ele vai desaparecer debaixo d'água.</p>" },
+  { emoji:"🐙", cat:"ANIMAIS", title:"O polvo mimético imita outros animais para se camuflar", text:"<p>Enquanto polvos normais mudam de cor, o polvo mimético vai além — ele imita o formato e comportamento de outros animais. Em segundos transforma-se em arraia, peixe-leão ou cobra do mar.</p><p>O mais impressionante: cientistas acreditam que ele escolhe qual animal imitar dependendo do predador que se aproxima. Como ele tem esse banco de dados mental ainda é um mistério.</p>" },
+  { emoji:"🚀", cat:"ESPAÇO", title:"A NASA detectou metano em Marte sem explicação", text:"<p>A NASA detectou metano em Marte com variações sazonais que a geologia sozinha não explica. Na Terra, metano é produzido principalmente por seres vivos.</p><p>Isso não prova vida em Marte — mas é uma das anomalias mais perturbadoras que a ciência monitora há anos sem conclusão definitiva.</p>" },
+  { emoji:"🏛️", cat:"HISTÓRIA", title:"Os Povos do Mar destruíram civilizações inteiras", text:"<p>Por volta de 1200 a.C., uma força desconhecida destruiu quase todas as civilizações do Mediterrâneo Oriental simultaneamente — os Hititas, cidades da Síria, e quase derrubou o Egito.</p><p>Os egípcios os chamaram de 'Povos do Mar' mas nunca os identificaram. Até hoje não sabemos quem eram, de onde vieram ou para onde foram. É um dos maiores mistérios da história antiga.</p>" },
+  { emoji:"🌱", cat:"NATUREZA", title:"O tardigrado pode sobreviver no espaço", text:"<p>O tardigrado — também chamado urso d'água — é microscópico mas sobrevive no vácuo do espaço, a -270°C, dentro de vulcões e a pressões 6 vezes maiores que o fundo do oceano.</p><p>Quando as condições ficam inóspitas, entra em animação suspensa e pode permanecer assim por mais de 30 anos. É o ser vivo mais resistente já descoberto na Terra.</p>" },
+  { emoji:"🇧🇹", cat:"PAÍSES", title:"Butão proibiu a televisão até 1999", text:"<p>O Butão foi o último país do mundo a introduzir televisão e internet — isso aconteceu apenas em 1999. Antes disso, o país estava completamente isolado da mídia global.</p><p>Hoje é o único país que mede seu sucesso em Felicidade Interna Bruta ao invés de PIB. Cobra uma taxa diária de turistas justamente para evitar excesso de visitantes e preservar sua cultura.</p>" },
+];
+
+let mostrados = 6;
+
+function renderCuriosidades(lista) {
+  const grid = document.getElementById('curiosidadesGrid');
+  lista.forEach((c, i) => {
+    const div = document.createElement('div');
+    div.className = 'curiosidade-card';
+    div.style.animation = `fadeUp 0.5s ease ${i*0.08}s both`;
+    div.innerHTML = `
+      <span class="card-emoji">${c.emoji}</span>
+      <div class="card-category">${c.cat}</div>
+      <h3 class="card-title">${c.title}</h3>
+      <p class="card-text">${c.text.replace(/<[^>]+>/g,'').substring(0,120)}...</p>
+      <span class="card-read">LER MAIS →</span>
+    `;
+    div.onclick = () => openModal(c);
+    grid.appendChild(div);
+  });
+}
+
+function carregarMais() {
+  const mais = curiosidades.slice(mostrados, mostrados + 3);
+  renderCuriosidades(mais);
+  mostrados += 3;
+  if (mostrados >= curiosidades.length) {
+    document.querySelector('button[onclick="carregarMais()"]').style.display = 'none';
+  }
+}
+
+function openModal(c) {
+  document.getElementById('modalEmoji').textContent = c.emoji;
+  document.getElementById('modalCat').textContent = c.cat;
+  document.getElementById('modalTitle').textContent = c.title;
+  document.getElementById('modalBody').innerHTML = c.text;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay') || e.target.classList.contains('modal-close')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+function subscribe() {
+  const email = document.getElementById('emailInput').value;
+  if (email && email.includes('@')) {
+    document.getElementById('subscribeMsg').style.display = 'block';
+    document.getElementById('emailInput').value = '';
+  }
+}
+
+// ── INIT ──
+renderCuriosidades(curiosidades.slice(0, 6));
+
+// ── CURIOSIDADE DO DIA ──
+const destaques = [
+  { emoji:"🦐", titulo:"O camarão mantis tem o soco mais rápido do reino animal", texto:"O camarão mantis acelera sua garra a 80 km/h — mais rápido que uma bala. O impacto gera uma bolha a quase 4.000°C, próximo à temperatura da superfície do sol. Consegue quebrar o vidro de aquários reforçados com um único golpe." },
+  { emoji:"🌍", titulo:"O Sudão tem mais pirâmides que o Egito", texto:"Com mais de 200 pirâmides, o Sudão tem quase o dobro do Egito. As pirâmides núbias do antigo Reino de Kush têm mais de 2.000 anos e são muito menos conhecidas do grande público." },
+  { emoji:"🧠", titulo:"Seu cérebro decide antes de você perceber", texto:"Experimentos mostraram que o cérebro inicia atividade decisória até 10 segundos antes de você estar consciente. O que você chama de livre-arbítrio pode ser apenas a consciência percebendo algo já determinado." },
+  { emoji:"🏝️", titulo:"Tuvalu pode desaparecer do mapa", texto:"Com ponto mais alto de apenas 4 metros, Tuvalu enfrenta risco real de submersão. O governo já negocia relocação de toda a população para outros países." },
+];
+const hoje = destaques[new Date().getDay() % destaques.length];
+document.getElementById('destaqueEmoji').textContent = hoje.emoji;
+document.getElementById('destaqueTitulo').textContent = hoje.titulo;
+document.getElementById('destaqueTexto').textContent = hoje.texto;
+
+// ── QUIZ EMBED ──
+const quizHTML = `<style>
+  #qz{font-family:'Crimson Text',serif;color:#e8e0ff}
+  #qz .ql{display:flex;justify-content:space-between;background:#0d0820;border:1px solid rgba(123,47,255,0.3);border-radius:12px;padding:12px 18px;margin-bottom:12px}
+  #qz .qi{text-align:center}
+  #qz .qs{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:#6b5f8a;text-transform:uppercase}
+  #qz .qv{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:#00CFFF;text-shadow:0 0 10px #00CFFF}
+  #qz .qv.g{color:#FFD700;text-shadow:0 0 10px #FFD700}
+  #qz .pw{height:4px;background:rgba(123,47,255,0.2);border-radius:4px;margin-bottom:14px;overflow:hidden}
+  #qz .pf{height:100%;background:linear-gradient(90deg,#7B2FFF,#00CFFF);border-radius:4px;transition:width .5s ease}
+  #qz .qc{background:#0d0820;border:1px solid rgba(123,47,255,0.25);border-radius:16px;padding:24px 20px;margin-bottom:12px;position:relative;overflow:hidden}
+  #qz .qc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#7B2FFF,#00CFFF,transparent)}
+  #qz .qn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:#7B2FFF;margin-bottom:10px}
+  #qz .qt{font-size:19px;line-height:1.5;color:white;font-weight:600;margin-bottom:20px}
+  #qz .opts{display:grid;gap:9px}
+  #qz .opt{background:#130d2a;border:1px solid rgba(123,47,255,0.2);border-radius:10px;padding:12px 16px;cursor:pointer;font-family:'Crimson Text',serif;font-size:16px;color:#e8e0ff;text-align:left;transition:all .2s;display:flex;align-items:center;gap:12px}
+  #qz .opt:hover:not(:disabled){border-color:#7B2FFF;background:rgba(123,47,255,0.15);transform:translateX(3px)}
+  #qz .opt:disabled{cursor:default}
+  #qz .opt.c{border-color:#00ff88;background:rgba(0,255,136,0.1);color:#00ff88}
+  #qz .opt.w{border-color:#ff3366;background:rgba(255,51,102,0.1);color:#ff3366}
+  #qz .ol{font-family:'Cinzel',serif;font-size:11px;font-weight:700;width:24px;height:24px;border-radius:50%;border:1px solid #6b5f8a;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#6b5f8a}
+  #qz .opt.c .ol{border-color:#00ff88;color:#00ff88}
+  #qz .opt.w .ol{border-color:#ff3366;color:#ff3366}
+  #qz .fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:14px;line-height:1.5;display:none}
+  #qz .fb.c{background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.3);color:#a0ffcc;display:block}
+  #qz .fb.w{background:rgba(255,51,102,0.08);border:1px solid rgba(255,51,102,0.3);color:#ffaabb;display:block}
+  #qz .bn{width:100%;padding:15px;background:linear-gradient(135deg,#7B2FFF,#4a00cc);border:none;border-radius:10px;color:white;font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;cursor:pointer;transition:all .3s;display:none;margin-top:12px}
+  #qz .bn:hover{transform:translateY(-2px)}
+  #qz .bn.v{display:block;animation:fadeUp .4s ease}
+  #qz .li{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:20px;border:1px solid;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;margin-bottom:12px}
+  #qz .rs{text-align:center;padding:20px 0}
+  #qz .rsn{font-family:'Cinzel',serif;font-size:56px;font-weight:900;color:#FFD700;text-shadow:0 0 20px #FFD700;line-height:1}
+  #qz .rsl{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:#6b5f8a;margin-bottom:12px}
+  #qz .rsm{font-size:16px;color:#e8e0ff;line-height:1.6;margin-bottom:20px;padding:14px;background:#0d0820;border-radius:10px;border:1px solid rgba(123,47,255,0.2)}
+  #qz .br{width:100%;padding:14px;background:linear-gradient(135deg,#7B2FFF,#4a00cc);border:none;border-radius:10px;color:white;font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;cursor:pointer}
+  #qz .lvls{display:grid;gap:10px;margin-bottom:20px}
+  #qz .lc{background:#0d0820;border:1px solid rgba(123,47,255,0.2);border-radius:12px;padding:14px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .2s}
+  #qz .lc:hover{transform:translateX(4px);border-color:rgba(123,47,255,0.5)}
+  #qz .lc.s1.sel{border-color:#00ff88}
+  #qz .lc.s2.sel{border-color:#FFD700}
+  #qz .lc.s3.sel{border-color:#ff3366}
+  #qz .li2{font-size:28px;flex-shrink:0}
+  #qz .ln{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:white}
+  #qz .ld{font-size:14px;color:#6b5f8a}
+  #qz .lb{margin-left:auto;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1px;padding:3px 10px;border-radius:20px;border:1px solid;flex-shrink:0}
+  #qz .lc.s1 .lb{color:#00ff88;border-color:#00ff88}
+  #qz .lc.s2 .lb{color:#FFD700;border-color:#FFD700}
+  #qz .lc.s3 .lb{color:#ff3366;border-color:#ff3366}
+  #qz .bs{width:100%;padding:14px;background:linear-gradient(135deg,#7B2FFF,#3a00aa);border:none;border-radius:10px;color:white;font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;cursor:pointer;opacity:.4;pointer-events:none;margin-top:4px}
+  #qz .bs.r{opacity:1;pointer-events:all}
+  #qz .lup{text-align:center;padding:20px 0}
+  #qz .lui{font-size:56px;margin-bottom:10px}
+  #qz .lut{font-family:'Cinzel',serif;font-size:26px;font-weight:900;color:#FFD700;text-shadow:0 0 20px #FFD700;margin-bottom:6px}
+  #qz .lus{font-size:16px;color:#6b5f8a;margin-bottom:16px}
+  #qz .lun{font-family:'Cinzel',serif;font-size:14px;color:white;margin-bottom:8px}
+  #qz .lud{font-size:15px;color:#6b5f8a;margin-bottom:24px;line-height:1.5}
+  #qz .blu{padding:14px 32px;border:none;border-radius:10px;color:white;font-family:'Cinzel',serif;font-size:13px;letter-spacing:2px;cursor:pointer}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+<div id="qz"></div>
+<script>
+(function(){
+const Q={
+  1:[
+    {q:"Qual país tem mais pirâmides no mundo?",o:["Egito","México","Sudão","Peru"],c:2,f:"O Sudão tem mais de 200 pirâmides — quase o dobro do Egito!"},
+    {q:"Qual animal dorme com metade do cérebro acordado?",o:["Tubarão","Golfinho","Coruja","Elefante"],c:1,f:"Golfinhos dormem com metade do cérebro ativo para continuar respirando."},
+    {q:"Qual é o planeta mais quente do sistema solar?",o:["Mercúrio","Vênus","Marte","Júpiter"],c:1,f:"Vênus tem efeito estufa extremo — chega a 465°C, mais que Mercúrio."},
+    {q:"De que material é feita a Estátua da Liberdade?",o:["Aço","Cobre","Bronze","Ferro"],c:1,f:"A cor verde é oxidação natural do cobre ao longo dos anos."},
+    {q:"Qual oceano é o maior do mundo?",o:["Atlântico","Índico","Ártico","Pacífico"],c:3,f:"O Pacífico é maior que todos os continentes juntos."},
+    {q:"Quantos ossos tem o corpo humano adulto?",o:["106","206","306","406"],c:1,f:"Bebês nascem com ~270 ossos que se fundem até virar 206."},
+    {q:"Qual é o animal terrestre mais rápido?",o:["Leão","Guepardo","Cavalo","Antílope"],c:1,f:"O guepardo atinge 120 km/h, mas se esgota em menos de 1 minuto."},
+    {q:"Em que continente fica o deserto do Saara?",o:["Ásia","América do Sul","África","Austrália"],c:2,f:"O Saara é o maior deserto quente — fica no norte da África."},
+    {q:"Qual metal é mais abundante na crosta terrestre?",o:["Ferro","Ouro","Alumínio","Cobre"],c:2,f:"O alumínio representa cerca de 8% da crosta terrestre."},
+    {q:"Qual fruta tem mais água?",o:["Laranja","Melancia","Morango","Uva"],c:1,f:"A melancia é composta por cerca de 92% de água."},
+    {q:"Qual planeta tem os maiores anéis?",o:["Júpiter","Saturno","Urano","Netuno"],c:1,f:"Os anéis de Saturno têm até 282.000 km de largura, mas só 10m de espessura."},
+    {q:"Qual animal tem mais dentes?",o:["Tubarão","Crocodilo","Caracol","Jacaré"],c:2,f:"O caracol tem até 25.000 dentes minúsculos na língua."},
+  ],
+  2:[
+    {q:"Por quanto tempo um tardigrado sobrevive sem água?",o:["1 semana","1 mês","1 ano","Mais de 30 anos"],c:3,f:"O tardigrado entra em animação suspensa e sobrevive sem água por mais de 30 anos."},
+    {q:"O camarão mantis soca a 80 km/h. O que o impacto gera?",o:["Som ultrassônico","Bolha a ~4.000°C","Campo elétrico","Onda de pressão"],c:1,f:"O impacto gera uma bolha de cavitação a quase 4.000°C — próximo à superfície do sol."},
+    {q:"Qual país usa Felicidade Interna Bruta no lugar de PIB?",o:["Nepal","Butão","Maldivas","Fiji"],c:1,f:"O Butão ficou isolado até 1999, quando permitiu TV e internet."},
+    {q:"Cada vez que você lembra uma memória, o que acontece?",o:["Fortalece","É alterada","É copiada","Se apaga"],c:1,f:"O cérebro reconstrói a memória toda vez que a acessa, influenciada pelo humor atual."},
+    {q:"Liechtenstein foi à guerra e voltou com mais soldados que saiu. Quantos a mais?",o:["0","1","2","3"],c:1,f:"Foram 80 e voltaram 81 — um inimigo resolveu ir junto. Ninguém morreu."},
+    {q:"Qual lua de Júpiter pode ter mais água que todos os oceanos da Terra?",o:["Io","Ganimedes","Europa","Calisto"],c:2,f:"Europa tem oceano líquido sob gelo — um dos locais com maior chance de vida."},
+    {q:"O que a NASA detectou em Marte que não consegue explicar completamente?",o:["Água líquida","Metano sazonal","Oxigênio livre","Sinais magnéticos"],c:1,f:"Metano em Marte varia sazonalmente de forma que a geologia sozinha não explica."},
+    {q:"O peixe Barreleye tem o quê de especial?",o:["Nada de incomum","Cabeça transparente","Dois corações","Guelras externas"],c:1,f:"Sua cabeça é completamente transparente — dá para ver o cérebro e os olhos por dentro."},
+    {q:"Naurú foi rico graças a qual recurso que esgotou?",o:["Petróleo","Diamantes","Fosfato","Ouro"],c:2,f:"Quando o fosfato acabou nos anos 80, o país faliu quase completamente."},
+    {q:"A rejeição social ativa que parte do cérebro?",o:["Área visual","Mesma que processa dor física","Área motora","Só córtex pré-frontal"],c:1,f:"O cérebro processa exclusão social idêntico à dor física. Ser ignorado dói literalmente."},
+    {q:"O experimento de Libet mostrou que o cérebro decide quanto antes da consciência?",o:["1 segundo","3 segundos","10 segundos","30 segundos"],c:2,f:"A atividade cerebral decisória começa até 10 segundos antes da decisão consciente."},
+    {q:"A Siphonophora de 47m é na verdade:",o:["Lula gigante","Medusa evolutiva","Colônia de organismos","Verme marinho"],c:2,f:"É uma colônia de milhares de organismos funcionando juntos como um único ser."},
+  ],
+  3:[
+    {q:"Transnístria não é reconhecida por nenhum país. Qual símbolo soviético ainda usa?",o:["Estrela vermelha apenas","Foice e martelo","Águia de duas cabeças","Bandeira URSS"],c:1,f:"Transnístria usa foice e martelo como se o tempo parasse em 1991."},
+    {q:"Os Povos do Mar destruíram civilizações do Mediterrâneo em 1200 a.C. O que sabemos?",o:["Eram gregos","Eram egípcios","Eram fenícios","Praticamente nada"],c:3,f:"Nunca foram identificados. Destruíram os Hititas e desapareceram misteriosamente."},
+    {q:"Por que a Estrela de Tabby é um mistério astronômico?",o:["Emite sinais regulares","Perde brilho irregular inexplicável","Tem órbita retrógrada","Aumenta de tamanho"],c:1,f:"Perde até 22% do brilho de forma irregular. Nenhum fenômeno natural explica o padrão."},
+    {q:"Tuvalu pode desaparecer. Qual é o ponto mais alto do país?",o:["12 metros","4 metros","25 metros","8 metros"],c:1,f:"Com apenas 4 metros de altitude máxima, pode ser submerso ainda neste século."},
+    {q:"O Axolote regenera membros e coração. O que cientistas querem aprender?",o:["Viver sem dormir","Tratar lesões na medula","Desenvolver invisibilidade","Reproduzir sem parceiro"],c:1,f:"Descobrir o mecanismo pode revolucionar o tratamento de lesões na medula espinhal."},
+    {q:"A Somalilândia tem governo democrático desde 1991. Qual é o problema?",o:["Não tem moeda","Nenhum país a reconhece","Controlada pela ONU","Não tem eleições"],c:1,f:"Seus passaportes não são aceitos em lugar nenhum. Existe mas oficialmente não existe."},
+    {q:"O peixe Mandarim produz cor azul sem pigmento. Como?",o:["Bioluminescência","Estruturas que refletem luz","Cristais de quartzo","Absorção UV"],c:1,f:"É um dos únicos vertebrados com cor azul estrutural — não por pigmento."},
+    {q:"O Grande Vazio de Boötes é misterioso porque:",o:["Emite radiação extrema","330 milhões a.l. com quase nenhuma galáxia","Tem buraco negro central","Gira ao contrário"],c:1,f:"Deveria ter milhares de galáxias pelos modelos atuais. Sua existência desafia a física."},
+    {q:"Mohenjo-Daro tinha esgoto há 4.500 anos. Como desapareceu?",o:["Conquista","Vulcão","Morte repentina — causa desconhecida","Migração documentada"],c:2,f:"Esqueletos nas ruas indicam mortes repentinas. A causa permanece desconhecida."},
+    {q:"Os anéis de Saturno têm quanto tempo em termos cósmicos?",o:["Desde o início do sistema solar","Menos de 400 milhões de anos","1 bilhão de anos","Mais de 4 bilhões"],c:1,f:"Os anéis são jovens cosmicamente. Saturno nem sempre os teve."},
+    {q:"O Lobo da Etiópia faz algo extraordinário com membros doentes da matilha:",o:["Uiva em frequências curativas","Lamba feridas com saliva antibacteriana","Navega por campo magnético","Caça telepresença"],c:1,f:"A saliva do lobo da Etiópia tem propriedades antibacterianas comprovadas."},
+    {q:"O Polvo Mimético. Qual é o mistério científico sobre ele?",o:["Como muda de cor","Como decide qual animal imitar","Como respira fundo","Como se reproduz"],c:1,f:"Cientistas não sabem como ele decide qual animal imitar dependendo do predador."},
+  ]
+};
+const LC={1:{n:"Iniciante",i:"🌱",c:"#00ff88",p:100},2:{n:"Avançado",i:"🔥",c:"#FFD700",p:150},3:{n:"Mestre",i:"💀",c:"#ff3366",p:200}};
+const AB=['👁️ <strong>Mente Oculta</strong> — inscreva-se no canal!','🌍 <strong>Novos vídeos</strong> toda semana no Mente Oculta.','🧠 <strong>Desafie seus amigos</strong> — mande este quiz!'];
+let lvl=1,slvl=1,cq=0,sc=0,cc=0,ans=false,rq=[],lc={1:0,2:0,3:0},ld=[];
+function sh(a){return a.map(v=>({v,s:Math.random()})).sort((a,b)=>a.s-b.s).map(v=>v.v)}
+function ss(id){document.getElementById('qz').innerHTML='';renderScreen(id)}
+function renderScreen(id){
+  const d=document.getElementById('qz');
+  if(id==='intro'){
+    d.innerHTML=\`<div style="font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:#6b5f8a;text-align:center;margin-bottom:12px">✦ ESCOLHA SEU NÍVEL ✦</div>
+    <div class="lvls">
+      <div class="lc s1" onclick="selLvl(1,this)"><span class="li2">🌱</span><div><div class="ln">Iniciante</div><div class="ld">Curiosidades gerais</div></div><div class="lb">FÁCIL</div></div>
+      <div class="lc s2" onclick="selLvl(2,this)"><span class="li2">🔥</span><div><div class="ln">Avançado</div><div class="ld">Fatos que poucos sabem</div></div><div class="lb">MÉDIO</div></div>
+      <div class="lc s3" onclick="selLvl(3,this)"><span class="li2">💀</span><div><div class="ln">Mestre</div><div class="ld">Segredos profundos</div></div><div class="lb">DIFÍCIL</div></div>
+    </div>
+    <button class="bs" id="bst" onclick="startQ()">INICIAR QUIZ</button>\`;
+  } else if(id==='quiz'){
+    d.innerHTML=\`<div style="text-align:center"><div class="li" id="lind" style="color:\${LC[lvl].c};border-color:\${LC[lvl].c}">\${LC[lvl].i} \${LC[lvl].n.toUpperCase()}</div></div>
+    <div class="ql"><div class="qi"><div class="qs">Pergunta</div><div class="qv" id="qnum">1/10</div></div><div class="qi"><div class="qs">Pontos</div><div class="qv g" id="qsc">0</div></div><div class="qi"><div class="qs">Acertos</div><div class="qv" id="qcc">0</div></div></div>
+    <div class="pw"><div class="pf" id="qpb" style="width:10%"></div></div>
+    <div class="qc" id="qcard"><div class="qn" id="qlbl">PERGUNTA 1 DE 10</div><div class="qt" id="qtxt"></div><div class="opts" id="qopts"></div><div class="fb" id="qfb"></div></div>
+    <button class="bn" id="qbn" onclick="nextQ()">PRÓXIMA →</button>\`;
+    loadQ();
+  } else if(id==='levelup'){
+    const nl=LC[lvl+1];
+    d.innerHTML=\`<div class="lup"><div class="lui">🏆</div><div class="lut">NÍVEL CONCLUÍDO!</div><div class="lus">Acertou \${lc[lvl]} de 10 (\${Math.round(lc[lvl]/10*100)}%)</div><div class="lun">▶ PRÓXIMO: \${nl.i} \${nl.n.toUpperCase()}</div><div class="lud">\${lvl===1?'As perguntas agora são mais difíceis!':'Chegou ao nível Mestre! Apenas mentes iluminadas chegam aqui.'}</div><button class="blu" style="background:linear-gradient(135deg,\${nl.c}aa,\${nl.c})" onclick="goNext()">CONTINUAR →</button></div>\`;
+  } else if(id==='result'){
+    const tot=ld.length*10,pct=cc/tot;
+    let msg=pct===1?'Perfeito absoluto! Mente Suprema.':pct>=.8?'Excelente! Você domina segredos que poucos sabem.':pct>=.6?'Bom desempenho! Continue explorando.':pct>=.4?'Cada erro é um segredo novo para descobrir!':'O universo tem muito mais para revelar. Tente novamente!';
+    const badges=[1,2,3].map(l=>\`<span style="padding:5px 12px;border-radius:20px;border:1px solid \${LC[l].c};color:\${LC[l].c};font-family:'Cinzel',serif;font-size:10px;opacity:\${ld.includes(l)?1:.25}">\${LC[l].i} \${lc[l]||0}/10</span>\`).join('');
+    d.innerHTML=\`<div class="rs"><div style="font-size:48px;margin-bottom:10px">👁️</div><div class="rsn">\${sc}</div><div class="rsl">PONTOS TOTAIS</div><div style="display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap">\${badges}</div><div class="rsm">\${cc} de \${tot} acertos. \${msg}</div><button class="br" onclick="restartQ()">JOGAR NOVAMENTE</button></div>\`;
+  }
+}
+function selLvl(l,el){lvl=l;slvl=l;document.querySelectorAll('#qz .lc').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');const b=document.getElementById('bst');if(b)b.classList.add('r')}
+function startQ(){sc=0;cc=0;lc={1:0,2:0,3:0};ld=[];prepLvl();ss('quiz')}
+function prepLvl(){rq=sh(Q[lvl]).slice(0,10);cq=0}
+function loadQ(){
+  ans=false;const q=rq[cq];
+  document.getElementById('qnum').textContent=\`\${cq+1}/10\`;
+  document.getElementById('qlbl').textContent=\`PERGUNTA \${cq+1} DE 10\`;
+  document.getElementById('qtxt').textContent=q.q;
+  document.getElementById('qpb').style.width=\`\${(cq+1)/10*100}%\`;
+  document.getElementById('qfb').className='fb';
+  document.getElementById('qfb').innerHTML='';
+  document.getElementById('qbn').classList.remove('v');
+  const oc=document.getElementById('qopts');oc.innerHTML='';
+  ['A','B','C','D'].forEach((l,i)=>{
+    const b=document.createElement('button');b.className='opt';
+    b.innerHTML=\`<span class="ol">\${l}</span>\${q.o[i]}\`;
+    b.onclick=()=>selA(i,b);oc.appendChild(b);
+  });
+}
+function selA(idx,btn){
+  if(ans)return;ans=true;
+  const q=rq[cq],pts=LC[lvl].p;
+  document.querySelectorAll('#qz .opt').forEach(o=>o.disabled=true);
+  document.querySelectorAll('#qz .opt')[q.c].classList.add('c');
+  const fb=document.getElementById('qfb');
+  if(idx===q.c){btn.classList.add('c');sc+=pts;cc++;lc[lvl]++;document.getElementById('qsc').textContent=sc;document.getElementById('qcc').textContent=cc;fb.className='fb c';fb.innerHTML=\`✓ <strong>Correto! +\${pts}pts</strong> — \${q.f}\`;}
+  else{btn.classList.add('w');fb.className='fb w';fb.innerHTML=\`✗ <strong>Errado!</strong> — \${q.f}\`;}
+  document.getElementById('qbn').classList.add('v');
+}
+function nextQ(){
+  cq++;
+  if(cq>=10){ld.push(lvl);lvl<3?ss('levelup'):ss('result');}
+  else loadQ();
+}
+function goNext(){lvl++;prepLvl();ss('quiz')}
+function restartQ(){lvl=slvl;startQ()}
+renderScreen('intro');
+})();
+<\/script>`;
+
+document.getElementById('quizApp').innerHTML = quizHTML;
+</script>
+</body>
+</html>
